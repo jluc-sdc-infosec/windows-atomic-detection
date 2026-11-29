@@ -1,2 +1,48 @@
 # windows-atomic-detection
-Network-isolated Windows endpoint instrumented with Sysmon and Wazuh SIEM for baseline profiling, MITRE ATT&amp;CK Atomic Red Team adversary emulation, and Tier 1 alert triage.
+Network-isolated Windows endpoint instrumented with Sysmon and Wazuh SIEM for baseline profiling, MITRE ATT&CK Atomic Red Team adversary emulation, and Tier 1 alert triage.
+
+
+## Isolation of Virtual Machine
+- Configured the guest Virtual Machine on virbr0 NAT instead of bridged interface. So it sits behind the host, if there is a leak, not the entire LAN in my home, reducing the risk of lateral movement.
+- Added Persistent UFW rules to /etc/ufw/before.rules dropping traffic originating from virbr0 going to the host or forwarded to private LAN.
+<img width="724" height="164" alt="image" src="https://github.com/user-attachments/assets/849296cb-e3ca-495a-aa09-029e06769f24" />
+
+  
+- Made custom toggle scripts to isolate the virtual machine on and off. Inserts drop rules at the top of libvirt's firewall.
+  
+**isolate_vm_off**
+```bash
+#!/bin/bash
+sudo iptables -D LIBVIRT_INP -i virbr0 -j DROP
+sudo iptables -D LIBVIRT_FWI -i virbr0 -d 10.0.0.0/8 -j DROP
+sudo iptables -D LIBVIRT_FWI -i virbr0 -d 172.16.0.0/12 -j DROP
+sudo iptables -D LIBVIRT_FWI -i virbr0 -d 192.168.0.0/16 -j DROP
+```
+
+**isolate_vm_on**
+```bash
+#!/bin/bash
+sudo iptables -I LIBVIRT_INP 1 -i virbr0 -j DROP
+sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 10.0.0.0/8 -j DROP
+sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 172.16.0.0/12 -j DROP
+sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 192.168.0.0/16 -j DROP
+```
+- Assigned Static IP address of 192.168.122.xx on virbr0 with external DNS 1.1.1.1 / 8.8.8.8 so the VM doesn't depend on the blocked host gateway 192.168.122.1
+
+
+- And of course, I did remove:
+    - port 22 (SSH)
+    - port 9090 (Cockpit)
+    - ports 1514 and 1515 (Wazuh agents) from LAN, so they are only routed through Tailscale
+- Leaving only port 443 for Wazuh Dashboard and port 53 (DNS) for Pi-hole open on LAN, reducing the risk of any compromised devices on LAN reaching the Wazuh/Pi-hole server.
+
+- Tailscale Configuration
+    - Tagged the Windows VM and Wazuh server separately so my personal Tailscale account and host machines aren't visible inside the VM.
+      <img width="1119" height="158" alt="screenshot_20261129_142712-annotated" src="https://github.com/user-attachments/assets/90f42dce-848d-42b6-9cd0-19736ea4f4fe" />
+      <img width="1186" height="616" alt="screenshot_20261129_143736-annotated" src="https://github.com/user-attachments/assets/42fd3ab3-a688-4254-95b0-d27f6bc11c72" />
+
+    - Set Tailscale firewall rules (ACLs) so the VM can only send logs to Wazuh on ports 1514 and 1515, blocking SSH, the Wazuh Web dashboard, and ping.
+    - Renamed the Tailnet name so my personal email address does not show up inside the Windows VM on the taskbar tray icon of Tailscale.
+    <img width="352" height="377" alt="screenshot_20261129_143303-annotated" src="https://github.com/user-attachments/assets/885e5985-6584-4ccf-b964-21641c1ec922" />
+    I named it misfortune-happens cause I'm gonna be sad if Atomic Red leaks to my local host machines.
+
