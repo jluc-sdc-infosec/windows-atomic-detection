@@ -44,5 +44,6 @@ sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 192.168.0.0/16 -j DROP
     - Set Tailscale firewall rules (ACLs) so the VM can only send logs to Wazuh on ports 1514 and 1515, blocking SSH, the Wazuh Web dashboard, and ping.
     - Renamed the Tailnet name so my personal email address does not show up inside the Windows VM on the taskbar tray icon of Tailscale.
     <img width="352" height="377" alt="screenshot_20261129_143303-annotated" src="https://github.com/user-attachments/assets/885e5985-6584-4ccf-b964-21641c1ec922" />
-    I named it misfortune-happens cause I'm gonna be sad if Atomic Red leaks to my local host machines.
+    
+**I named it misfortune-happens cause I'm gonna be sad if Atomic Red leaks to my local host machines.**
 
