@@ -1,6 +1,19 @@
 # windows-atomic-detection
 Network-isolated Windows endpoint instrumented with Sysmon and Wazuh SIEM for baseline profiling, MITRE ATT&CK Atomic Red Team adversary emulation, and Tier 1 alert triage.
 
+## Windows Endpoint Detection & Atomic Red Team Triage
+
+## Lab Overview
+- **Endpoint:** Windows 10 (`DESKTOP-AKP236M`) with Sysmon (SwiftOnSecurity config) + Wazuh Agent
+- **SIEM:** Wazuh Manager & Indexer (`v4.14.10`)
+- **Adversary Emulation:** Invoke-AtomicRedTeam
+
+## Incident Triage Reports
+
+| # | Technique | Alert / Scenario | Verdict | Report |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | `T1059.001` / `T1047` | Encoded PowerShell via WMI & Rule 92213 (`T1105`) False Positive | BTP (`92071`) / FP (`92213`) | [View Report](01-encoded-powershell-execution-t1059-001.md) |
+
 
 ## Isolation of Virtual Machine
 - Removed the USB Redirector devices and the SPICE channel during VM setup so files or clipboard text cannot accidentally pass between the guest VM and the host.
@@ -52,6 +65,5 @@ sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 192.168.0.0/16 -j DROP
     - Verified isolation from inside the VM by pinging the host (`192.168.122.1`) and local Wazuh LAN IP (`192.168.0.198`)—confirmed 100% packet loss while Wazuh agent telemetry still flowed over Tailscale.
     <img width="1185" height="619" alt="image" src="https://github.com/user-attachments/assets/95495a44-5d82-4aa1-a846-48deab5895b4" />
 <img width="1185" height="618" alt="screenshot_20261130_102510-annotated" src="https://github.com/user-attachments/assets/4324b1a9-2974-42dc-bd07-fbe813ad039b" />
-
 
 
