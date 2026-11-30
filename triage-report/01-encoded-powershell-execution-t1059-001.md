@@ -17,6 +17,7 @@
 -  `__PSScriptPolicyTest_*.ps1` is a legitimate, temporary diagnostic file created automatically by Windows Powershell, whenever powershell launches, it generates this small script in temporary folder.
 <img width="1410" height="225" alt="2026-11-30-191506_hyprshot" src="https://github.com/user-attachments/assets/d8140a4b-6b7c-4bfa-b46e-acd85b8d9f66" />
 
+##
 <img width="1820" height="154" alt="2026-11-30-210223_hyprshot" src="https://github.com/user-attachments/assets/5d736079-1a9e-4c8b-8434-8161f7164c80" />
 ## 3. Process Lineage & Payload Analysis
 
