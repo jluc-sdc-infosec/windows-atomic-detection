@@ -50,6 +50,8 @@ sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 192.168.0.0/16 -j DROP
     **I named it misfortune-happens cause I'm gonna be sad if Atomic Red leaks to my local host machine.**
   
     - Verified isolation from inside the VM by pinging the host (`192.168.122.1`) and local Wazuh LAN IP (`192.168.0.198`)—confirmed 100% packet loss while Wazuh agent telemetry still flowed over Tailscale.
-    
+    <img width="1185" height="619" alt="image" src="https://github.com/user-attachments/assets/95495a44-5d82-4aa1-a846-48deab5895b4" />
+<img width="1185" height="618" alt="screenshot_20261130_102510-annotated" src="https://github.com/user-attachments/assets/4324b1a9-2974-42dc-bd07-fbe813ad039b" />
+
 
 
