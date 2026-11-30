@@ -43,7 +43,7 @@ sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 192.168.0.0/16 -j DROP
       <img width="1119" height="158" alt="screenshot_20261129_142712-annotated" src="https://github.com/user-attachments/assets/90f42dce-848d-42b6-9cd0-19736ea4f4fe" />
       <img width="1186" height="616" alt="screenshot_20261129_143736-annotated" src="https://github.com/user-attachments/assets/42fd3ab3-a688-4254-95b0-d27f6bc11c72" />
 
-    - Set Tailscale firewall rules (ACLs) so the VM can only send logs to Wazuh on ports 1514 and 1515, blocking SSH, the Wazuh Web dashboard, and ping.
+    - Set Tailscale firewall rules (ACLs) so the VM can only send logs to Wazuh on ports 1514 and 1515, blocking SSH, the Wazuh Web dashboard, while leaving ICMP ping open for connectivity checks.
     - Renamed the Tailnet name so my personal email address does not show up inside the Windows VM on the taskbar tray icon of Tailscale.
     <img width="352" height="377" alt="screenshot_20261129_143303-annotated" src="https://github.com/user-attachments/assets/885e5985-6584-4ccf-b964-21641c1ec922" />
     
