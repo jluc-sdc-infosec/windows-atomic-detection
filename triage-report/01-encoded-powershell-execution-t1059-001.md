@@ -35,20 +35,20 @@
   I researched what the command does. The decoded command prints a unique identifier string to the screen.
 
 **VirusTotal Hash Enrichment (powershell.exe — ProcessID: 7808, from Rule 92071)**
-- MD5 = 
-	2E5A8590CF6848968FC23DE3FA1E25F1
-	0/68 on Security Vendors
-	File Distributed by Microsoft
-		PowerShell.exe
-- SHA256=
-	9785001B0DCF755EDDB8AF294A373C0B87B2498660F724E76C4D53F9C217C7A3
-	0/68 on Security Vendors
-	File Distributed by Microsoft 
-		PowerShell.EXE
+- MD5 :
+	- 2E5A8590CF6848968FC23DE3FA1E25F1
+	- 0/68 on Security Vendors
+	- File Distributed by Microsoft
+		- PowerShell.exe
+- SHA256 :
+	- 9785001B0DCF755EDDB8AF294A373C0B87B2498660F724E76C4D53F9C217C7A3
+	- 0/68 on Security Vendors
+	- File Distributed by Microsoft 
+		- PowerShell.EXE
   <img width="1381" height="857" alt="2026-11-30-211226_hyprshot" src="https://github.com/user-attachments/assets/af98cf41-3f79-484a-8a43-d872fbff3d04" />
-- IMPHASH=
-	3D08F4848535206D772DE145804FF4B6 
-	no results/unknown on VirusTotal
+- IMPHASH :
+	- 3D08F4848535206D772DE145804FF4B6 
+	- no results/unknown on VirusTotal
 
 ## 4. MITRE ATT&CK Mapping & Verdict
 - Rule 92071  **Benign True Positive (BTP)**
