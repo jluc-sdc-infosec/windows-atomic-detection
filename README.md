@@ -3,12 +3,13 @@ Network-isolated Windows endpoint instrumented with Sysmon and Wazuh SIEM for ba
 
 
 ## Isolation of Virtual Machine
-- Configured the guest Virtual Machine on virbr0 NAT instead of bridged interface. So it sits behind the host, if there is a leak, not the entire LAN in my home, reducing the risk of lateral movement.
+- Removed the USB Redirector devices and the SPICE channel during VM setup so files or clipboard text cannot accidentally pass between the guest VM and the host.
+- Configured the guest VM on virbr0 NAT instead of a bridged interface so it sits behind the host rather than directly on my home LAN, reducing the risk of lateral movement if anything leaks.
 - Added Persistent UFW rules to /etc/ufw/before.rules dropping traffic originating from virbr0 going to the host or forwarded to private LAN.
 <img width="724" height="164" alt="image" src="https://github.com/user-attachments/assets/849296cb-e3ca-495a-aa09-029e06769f24" />
 
   
-- Made custom toggle scripts to isolate the virtual machine on and off. Inserts drop rules at the top of libvirt's firewall.
+- Made custom toggle scripts to isolate the virtual machine on and off, inserting DROP rules at the top of libvirt's firewall chains.
   
 **isolate_vm_off**
 ```bash
@@ -30,7 +31,7 @@ sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 192.168.0.0/16 -j DROP
 - Assigned Static IP address of 192.168.122.xx on virbr0 with external DNS 1.1.1.1 / 8.8.8.8 so the VM doesn't depend on the blocked host gateway 192.168.122.1
 
 
-- And of course, I did remove:
+- And of course, I did remove in the Wazuh/Pi-hole Server:
     - port 22 (SSH)
     - port 9090 (Cockpit)
     - ports 1514 and 1515 (Wazuh agents) from LAN, so they are only routed through Tailscale
