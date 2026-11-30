@@ -19,6 +19,7 @@
 
 ##
 <img width="1820" height="154" alt="2026-11-30-210223_hyprshot" src="https://github.com/user-attachments/assets/5d736079-1a9e-4c8b-8434-8161f7164c80" />
+
 ## 3. Process Lineage & Payload Analysis
 
 - From Parent ProcessID: 9112
