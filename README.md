@@ -50,6 +50,11 @@ sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 192.168.0.0/16 -j DROP
     - ports 1514 and 1515 (Wazuh agents) from LAN, so they are only routed through Tailscale
 - Leaving only port 443 for Wazuh Dashboard and port 53 (DNS) for Pi-hole open on LAN, reducing the risk of any compromised devices on LAN reaching the Wazuh/Pi-hole server.
 
+  
+  **Update**: Later removed port 443 and dhcpv6-client from LAN too, only port 53 (which Pi-hole uses) stays open locally now, and everything else goes through Tailscale.`
+  <img width="1020" height="815" alt="2026-12-19-132605_hyprshot" src="https://github.com/user-attachments/assets/49cff754-5abd-479c-a623-21eae93f3772" />
+
+  
 - Tailscale Configuration
     - Logged into Tailscale via QR code so no personal credentials or browser cookies are saved inside the VM.
     - Tagged the Windows VM and Wazuh server separately so my personal Tailscale account and host machines aren't visible inside the VM.
