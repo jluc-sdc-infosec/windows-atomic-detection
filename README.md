@@ -12,7 +12,7 @@ Network-isolated Windows endpoint instrumented with Sysmon and Wazuh SIEM for ba
 
 | # | Technique | Alert / Scenario | Verdict | Report |
 | :--- | :--- | :--- | :--- | :--- |
-| **01** | `T1059.001` / `T1047` | Encoded PowerShell via WMI & Rule 92213 (`T1105`) False Positive | BTP (`92071`) / FP (`92213`) | [View Report](./01-encoded-powershell-execution-t1059-001.md) |
+| **01** | `T1059.001` / `T1047` | Encoded PowerShell via WMI & Rule 92213 (`T1105`) False Positive | BTP (`92071`) / FP (`92213`) | [View Report](./triage-report) |
 
 
 ## Isolation of Virtual Machine
