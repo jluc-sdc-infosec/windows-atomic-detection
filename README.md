@@ -52,7 +52,8 @@ sudo iptables -I LIBVIRT_FWI 1 -i virbr0 -d 192.168.0.0/16 -j DROP
 
   
   **Update**: Later removed port 443 and dhcpv6-client from LAN too, only port 53 (which Pi-hole uses) stays open locally now, and everything else goes through Tailscale.`
-  <img width="1020" height="815" alt="2026-12-19-132605_hyprshot" src="https://github.com/user-attachments/assets/49cff754-5abd-479c-a623-21eae93f3772" />
+<img width="1020" height="815" alt="screenshot_20261219_134034-annotated" src="https://github.com/user-attachments/assets/4b6c65f9-302b-4739-8567-3c52de7aeab9" />
+
 
   
 - Tailscale Configuration
